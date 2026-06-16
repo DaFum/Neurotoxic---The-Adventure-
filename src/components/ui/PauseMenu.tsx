@@ -127,10 +127,13 @@ export function PauseMenu({
           ref={initialFocusRef}
           title="Resume session (ESC)"
           onClick={() => setPaused(false)}
-          className="group flex items-center justify-center gap-3 bg-toxic hover:bg-white text-black font-black py-4 text-sm uppercase tracking-[0.2em] transition-all brutal-border-toxic hover:translate-x-[-2px] hover:translate-y-[-2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="group flex flex-col items-center justify-center gap-1 bg-toxic hover:bg-white text-black font-black py-4 text-sm uppercase tracking-[0.2em] transition-all brutal-border-toxic hover:translate-x-[-2px] hover:translate-y-[-2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <Play size={18} fill="currentColor" />
-          RESUME_SESSION
+          <div className="flex items-center gap-3">
+            <Play size={18} fill="currentColor" />
+            RESUME_SESSION
+          </div>
+          <span className="opacity-50 font-mono text-[10px] tracking-normal -mt-1">[ESC]</span>
         </button>
 
         <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -159,10 +162,13 @@ export function PauseMenu({
                 autoFocus
                 title="Cancel reboot (ESC)"
                 onClick={() => setShowRebootConfirm(false)}
-                className="flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold py-2 text-[10px] uppercase tracking-widest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                className="flex flex-col items-center justify-center bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold py-2 text-[10px] uppercase tracking-widest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <X size={14} />
-                CANCEL
+                <div className="flex items-center gap-2">
+                  <X size={14} />
+                  CANCEL
+                </div>
+                <span className="opacity-50 font-mono text-[8px] tracking-normal">[ESC]</span>
               </button>
             </div>
           </div>
