@@ -371,11 +371,11 @@ export function UI() {
             ? 'opacity-50 cursor-not-allowed grayscale'
             : 'hover:border-toxic hover:text-toxic'
         }`}
-        aria-label="Toggle HUD panels"
+        aria-describedby={dialogue ? "dialogue-disabled-reason" : undefined}
         title={dialogue ? 'HUD unavailable during dialogue' : 'Toggle HUD (H)'}
         aria-pressed={showHudPanels}
       >
-        {showHudPanels ? <EyeOff size={14} /> : <Eye size={14} />}
+        {showHudPanels ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
         {isCompactViewport ? (showHudPanels ? 'HUD ON' : 'HUD OFF') : 'HUD'}
       </button>
 
@@ -897,11 +897,12 @@ export function UI() {
             : 'hover:border-toxic hover:text-toxic'
         }`}
         aria-label="Toggle pause menu"
+        aria-describedby={dialogue ? "dialogue-disabled-reason" : undefined}
         title={dialogue ? 'Pause unavailable during dialogue' : 'Pause Game (ESC)'}
         aria-pressed={isPaused}
         style={{ touchAction: 'none' }}
       >
-        <Pause size={18} fill="currentColor" />
+        <Pause size={18} fill="currentColor" aria-hidden="true" />
       </button>
 
       {/* Pause Menu */}
@@ -931,6 +932,10 @@ export function UI() {
         setDialogue={setDialogue}
         questDictionary={questDictionary}
       />
+
+      <div id="dialogue-disabled-reason" className="sr-only">
+        Unavailable during dialogue
+      </div>
     </div>
   );
 }
