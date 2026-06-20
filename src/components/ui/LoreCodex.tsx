@@ -44,9 +44,16 @@ export function LoreCodex({
 
     if (e.key === 'Tab') {
       if (!loreCodexContainerRef.current) return;
-      const focusableElements = loreCodexContainerRef.current.querySelectorAll<HTMLElement>(
+      const nodes = loreCodexContainerRef.current.querySelectorAll<HTMLElement>(
         'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
+
+      const focusableElements: HTMLElement[] = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const el = nodes[i];
+        if (el) focusableElements.push(el);
+      }
+
       if (focusableElements.length === 0) return;
 
       const firstElement = focusableElements[0] as HTMLElement | undefined;

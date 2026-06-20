@@ -133,11 +133,17 @@ export function DialogueBox({ dialogue, setDialogue, questDictionary }: Dialogue
 
       if (e.key === 'Tab') {
         if (!dialogueContainerRef.current) return;
-        const focusableElements = Array.from(
-          dialogueContainerRef.current.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-          ),
-        ).filter((el) => el.getAttribute('aria-disabled') !== 'true' && el.offsetParent !== null);
+        const nodes = dialogueContainerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+
+        const focusableElements: HTMLElement[] = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const el = nodes[i];
+          if (el && el.getAttribute('aria-disabled') !== 'true' && el.offsetParent !== null) {
+            focusableElements.push(el);
+          }
+        }
 
         if (focusableElements.length === 0) return;
 
