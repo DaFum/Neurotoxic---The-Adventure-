@@ -75,16 +75,9 @@ export function PauseMenu({
 
     if (e.key === 'Tab') {
       if (!pauseMenuContainerRef.current) return;
-      const nodes = pauseMenuContainerRef.current.querySelectorAll<HTMLElement>(
+      const focusableElements = pauseMenuContainerRef.current.querySelectorAll<HTMLElement>(
         'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
-
-      const focusableElements: HTMLElement[] = [];
-      for (let i = 0; i < nodes.length; i++) {
-        const el = nodes[i];
-        if (el) focusableElements.push(el);
-      }
-
       if (focusableElements.length === 0) return;
 
       const firstElement = focusableElements[0] as HTMLElement | undefined;
