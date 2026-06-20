@@ -82,3 +82,7 @@ To optimize repetitive O(N) array lookups (e.g., `quests`) inside frequently cal
 
 **Learning:** During profiling of dialogue and UI renders, I noticed that evaluating conditional statements using `store.quests.find((q) => q.id === '...')` forces an (N)$ scan of the quests array. When multiple options in a single dialogue box evaluate this condition, the redundant linear scans create measurable CPU overhead, reducing render speed.
 **Action:** Use the pre-existing `getCachedQuest('...')` utility function from `src/dialogueEngine.ts` which maintains a derived `Map` cache synchronized with the Zustand store via `subscribe`. This guarantees (1)$ lookup times for quests and resolves the linear scanning overhead in frequent hot-paths.
+## 2024-04-20 - Intermediate Array Allocations in Focus Handlers
+
+**Learning:** Using `Array.from(nodeList).filter(condition)` in frequent event handlers (like `keydown` for Tab navigation in UI overlays) creates unnecessary intermediate arrays just to filter elements, causing garbage collection pressure and reducing performance in high-frequency paths.
+**Action:** Replace `Array.from().filter()` with a standard `for` loop iterating directly over the `NodeList` and pushing matching elements to a dynamically grown array.
