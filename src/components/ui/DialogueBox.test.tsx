@@ -57,7 +57,6 @@ describe('DialogueBox', () => {
       <DialogueBox
         dialogue={mockDialogue as any}
         setDialogue={vi.fn()}
-        questDictionary={new Map()}
       />,
     );
 
@@ -73,7 +72,6 @@ describe('DialogueBox', () => {
       <DialogueBox
         dialogue={mockDialogue as any}
         setDialogue={vi.fn()}
-        questDictionary={new Map()}
       />,
     );
 

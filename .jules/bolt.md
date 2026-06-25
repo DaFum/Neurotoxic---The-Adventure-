@@ -86,3 +86,7 @@ To optimize repetitive O(N) array lookups (e.g., `quests`) inside frequently cal
 
 **Learning:** Using `Array.from(nodeList).filter(condition)` in frequent event handlers (like `keydown` for Tab navigation in UI overlays) creates unnecessary intermediate arrays just to filter elements, causing garbage collection pressure and reducing performance in high-frequency paths.
 **Action:** Replace `Array.from().filter()` with a standard `for` loop iterating directly over the `NodeList` and pushing matching elements to a dynamically grown array.
+
+## 2024-05-18 - [Optimize Quest Map Rebuilding]
+**Learning:** Found an O(N) array scan where a complete map of all quests (`questDictionary`) was rebuilt every render frame by iterating over all quests in the Zustand store inside a `useMemo` in `src/components/UI.tsx` and passing it as a prop to `DialogueBox.tsx`.
+**Action:** Replaced the rebuilding logic with O(1) lookups using the existing globally maintained cache (`getCachedQuest`) in `src/dialogueEngine.ts`, which already syncs synchronously with the store. Removed prop passing to the DialogueBox component to keep it lean.
