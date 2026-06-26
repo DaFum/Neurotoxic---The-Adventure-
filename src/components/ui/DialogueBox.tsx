@@ -250,7 +250,7 @@ export function DialogueBox({ dialogue, setDialogue, questDictionary }: Dialogue
                       title="Close transmission (ESC)"
                       className="text-toxic hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic"
                     >
-                      <X size={16} />
+                      <X size={16} aria-hidden="true" />
                     </button>
                   </div>
 
