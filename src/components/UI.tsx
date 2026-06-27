@@ -507,7 +507,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -564,7 +564,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -592,7 +592,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3">
@@ -752,7 +752,7 @@ export function UI() {
               {/* Inventory */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:200ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -810,7 +810,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -831,7 +831,7 @@ export function UI() {
               {/* Quest Log */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:300ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3 w-full">
@@ -901,7 +901,7 @@ export function UI() {
         aria-pressed={isPaused}
         style={{ touchAction: 'none' }}
       >
-        <Pause size={18} fill="currentColor" />
+        <Pause size={18} fill="currentColor" aria-hidden="true" />
       </button>
 
       {/* Pause Menu */}
