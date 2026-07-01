@@ -393,7 +393,10 @@ export function UI() {
               onKeyDown={(e) => {
                 const tabs = ['status', 'inventory', 'quests'] as const;
                 // Treat undefined (shouldn't happen per type, but to satisfy TypeScript) as 0
-                const currentIndex = Math.max(0, tabs.indexOf(compactHudTab as 'status' | 'inventory' | 'quests'));
+                const currentIndex = Math.max(
+                  0,
+                  tabs.indexOf(compactHudTab as 'status' | 'inventory' | 'quests'),
+                );
                 if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                   e.preventDefault();
                   const nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
@@ -463,7 +466,12 @@ export function UI() {
             </div>
 
             {compactHudTab === 'status' && (
-              <div id="hud-panel-status" role="tabpanel" aria-labelledby="tab-status" className="mt-2 bg-black/80 border border-zinc-800 p-3">
+              <div
+                id="hud-panel-status"
+                role="tabpanel"
+                aria-labelledby="tab-status"
+                className="mt-2 bg-black/80 border border-zinc-800 p-3"
+              >
                 <div className="flex items-center justify-between text-[10px] font-mono uppercase">
                   <span className="text-toxic font-bold">{sceneLabel}</span>
                   <span className="text-zinc-400">Mood {bandMood}%</span>
@@ -507,7 +515,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -564,7 +572,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -592,7 +600,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3">
@@ -752,7 +760,7 @@ export function UI() {
               {/* Inventory */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:200ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -810,7 +818,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -831,7 +839,7 @@ export function UI() {
               {/* Quest Log */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:300ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3 w-full">
@@ -901,7 +909,7 @@ export function UI() {
         aria-pressed={isPaused}
         style={{ touchAction: 'none' }}
       >
-        <Pause size={18} fill="currentColor" />
+        <Pause size={18} fill="currentColor" aria-hidden="true" />
       </button>
 
       {/* Pause Menu */}
