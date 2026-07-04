@@ -129,7 +129,7 @@ export function PauseMenu({
           onClick={() => setPaused(false)}
           className="group flex items-center justify-center gap-3 bg-toxic hover:bg-white text-black font-black py-4 text-sm uppercase tracking-[0.2em] transition-all brutal-border-toxic hover:translate-x-[-2px] hover:translate-y-[-2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <Play size={18} fill="currentColor" />
+          <Play size={18} fill="currentColor" aria-hidden="true" />
           RESUME_SESSION
         </button>
 
@@ -151,7 +151,7 @@ export function PauseMenu({
                 }}
                 className="flex items-center justify-center gap-2 bg-toxic hover:bg-white text-black font-black py-2 text-[10px] uppercase tracking-widest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <Check size={14} />
+                <Check size={14} aria-hidden="true" />
                 CONFIRM
               </button>
               <button
@@ -161,7 +161,7 @@ export function PauseMenu({
                 onClick={() => setShowRebootConfirm(false)}
                 className="flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold py-2 text-[10px] uppercase tracking-widest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <X size={14} />
+                <X size={14} aria-hidden="true" />
                 CANCEL
               </button>
             </div>
@@ -172,7 +172,7 @@ export function PauseMenu({
             onClick={() => setShowRebootConfirm(true)}
             className="flex items-center justify-center gap-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-bold py-4 text-xs uppercase tracking-widest transition-colors border border-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
-            <RotateCcw size={18} />
+            <RotateCcw size={18} aria-hidden="true" />
             REBOOT_GAME
           </button>
         )}
@@ -181,7 +181,7 @@ export function PauseMenu({
           onClick={() => setShowLoreCodex(true)}
           className="flex items-center justify-center gap-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-bold py-4 text-xs uppercase tracking-widest transition-colors border border-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <BookOpen size={18} />
+          <BookOpen size={18} aria-hidden="true" />
           LORE_CODEX ({discoveredLoreCount}/{totalLoreCount})
         </button>
 
@@ -193,7 +193,7 @@ export function PauseMenu({
           }}
           className="flex items-center justify-center gap-3 bg-blood/20 hover:bg-blood text-blood hover:text-white font-bold py-4 text-xs uppercase tracking-widest transition-colors border border-blood/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-blood focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <LogOut size={18} />
+          <LogOut size={18} aria-hidden="true" />
           TERMINATE_PROCESS
         </button>
       </motion.div>
