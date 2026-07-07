@@ -22,3 +22,8 @@
 
 **Learning:** When building custom tabbed interfaces (like the compact HUD), using standard `<button>` elements without ARIA tab roles leaves screen reader users without context about the relationship between the buttons and the content panels. They just seem like standalone toggle buttons.
 **Action:** Always wrap custom tabs in a `role="tablist"`, assign `role="tab"` with `aria-selected` to the buttons, and link them to `role="tabpanel"` containers using `aria-controls` and `aria-labelledby` to create a semantically linked, accessible tab structure. Furthermore, implement WAI-ARIA tab pattern keyboard interactions: tab buttons must use `tabIndex=0` for the active tab and `tabIndex=-1` for inactive tabs. Implement Left/Right (or Up/Down) arrow key handling on the container to move focus and change selection, support Home/End keys, and ensure the keydown handlers correctly update focus, `aria-selected`, `tabIndex`, and call `aria-controls`/`aria-labelledby` to switch associated content.
+
+## 2025-10-24 - Screen Reader Announcement of Decorative Icons
+
+**Learning:** Screen readers may redundantly announce decorative icons inside buttons (e.g., Lucide-react icons like `<Eye />` or `<Pause />`), which creates unnecessary noise for users.
+**Action:** Explicitly add the `aria-hidden="true"` attribute to the icon elements inside interactive components to improve the accessibility experience.
