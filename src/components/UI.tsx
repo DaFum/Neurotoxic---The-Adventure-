@@ -375,7 +375,7 @@ export function UI() {
         title={dialogue ? 'HUD unavailable during dialogue' : 'Toggle HUD (H)'}
         aria-pressed={showHudPanels}
       >
-        {showHudPanels ? <EyeOff size={14} /> : <Eye size={14} />}
+        {showHudPanels ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
         {isCompactViewport ? (showHudPanels ? 'HUD ON' : 'HUD OFF') : 'HUD'}
       </button>
 
@@ -507,7 +507,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -564,7 +564,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -592,7 +592,7 @@ export function UI() {
                 tabIndex={0}
               >
                 <div className="flex items-center gap-2 mb-3 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3">
@@ -664,7 +664,7 @@ export function UI() {
                   <div className="flex items-center gap-2 text-[10px] font-black text-zinc-400 uppercase tracking-widest">
                     <Heart
                       size={12}
-                      className={bandMood > 50 ? 'text-toxic' : 'text-blood'}
+                      aria-hidden="true" className={bandMood > 50 ? 'text-toxic' : 'text-blood'}
                       fill={bandMood > 50 ? 'currentColor' : 'none'}
                     />
                     Band_Vibe
@@ -692,7 +692,7 @@ export function UI() {
               {/* System Status Panel (New) */}
               <div className="bg-black/90 p-3 brutal-border pointer-events-auto w-56 animate-reveal [animation-delay:150ms] border-l-toxic">
                 <div className="text-[8px] font-mono text-zinc-500 uppercase mb-2 flex items-center gap-2">
-                  <Activity size={10} />
+                  <Activity size={10} aria-hidden="true" />
                   Manager_Profile
                 </div>
                 <div className="flex flex-col gap-2">
@@ -723,7 +723,7 @@ export function UI() {
               {/* System Status Panel (Original) */}
               <div className="bg-black/90 p-3 brutal-border pointer-events-auto w-56 animate-reveal [animation-delay:180ms] border-l-toxic">
                 <div className="text-[8px] font-mono text-zinc-500 uppercase mb-2 flex items-center gap-2">
-                  <Activity size={10} />
+                  <Activity size={10} aria-hidden="true" />
                   System_Telemetry
                 </div>
                 <div className="flex flex-col gap-1">
@@ -752,7 +752,7 @@ export function UI() {
               {/* Inventory */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:200ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <Backpack size={14} />
+                  <Backpack size={14} aria-hidden="true" />
                   Cargo_Manifest
                 </div>
                 {inventoryStacks.length === 0 ? (
@@ -810,7 +810,7 @@ export function UI() {
                           : 'bg-zinc-900/50 border border-zinc-800 text-zinc-600 cursor-not-allowed'
                       }`}
                     >
-                      <Plus size={14} />
+                      <Plus size={14} aria-hidden="true" />
                       Execute_Merge
                     </button>
                     {selectedItems.length !== 2 && (
@@ -831,7 +831,7 @@ export function UI() {
               {/* Quest Log */}
               <div className="bg-black/90 p-4 brutal-border pointer-events-auto flex flex-col items-end min-w-[240px] animate-reveal [animation-delay:300ms]">
                 <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-zinc-400 uppercase tracking-widest border-b border-zinc-800 w-full pb-2">
-                  <CheckCircle2 size={14} />
+                  <CheckCircle2 size={14} aria-hidden="true" />
                   Mission_Objectives
                 </div>
                 <div className="flex flex-col gap-3 w-full">
@@ -901,7 +901,7 @@ export function UI() {
         aria-pressed={isPaused}
         style={{ touchAction: 'none' }}
       >
-        <Pause size={18} fill="currentColor" />
+        <Pause size={18} fill="currentColor" aria-hidden="true" />
       </button>
 
       {/* Pause Menu */}
