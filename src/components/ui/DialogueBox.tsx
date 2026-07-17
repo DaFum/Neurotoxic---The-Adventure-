@@ -3,16 +3,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { useStore, Dialogue, DialogueOption } from '../../store';
 import { useShallow } from 'zustand/react/shallow';
-import { canSelectOption, executeDialogueOption } from '../../dialogueEngine';
+import { canSelectOption, executeDialogueOption, getCachedQuest } from '../../dialogueEngine';
 import { audio } from '../../audio';
 
 interface DialogueBoxProps {
   dialogue: Dialogue | null;
   setDialogue: (dialogue: Dialogue | string | null) => void;
-  questDictionary: Map<string, string>;
 }
 
-export function DialogueBox({ dialogue, setDialogue, questDictionary }: DialogueBoxProps) {
+export function DialogueBox({ dialogue, setDialogue }: DialogueBoxProps) {
   useStore(
     useShallow((state) => ({
       flags: state.flags,
@@ -342,14 +341,14 @@ export function DialogueBox({ dialogue, setDialogue, questDictionary }: Dialogue
                                   {questDeps &&
                                     questDeps.map((dep, depIdx) => {
                                       if (typeof dep === 'string') {
-                                        const questTitle = questDictionary.get(dep) || dep;
+                                        const questTitle = getCachedQuest(dep)?.text || dep;
                                         return (
                                           <span key={`dep-${depIdx}`}>
                                             [ REQ: QUEST COMPLETED: {questTitle} ]{' '}
                                           </span>
                                         );
                                       } else {
-                                        const questTitle = questDictionary.get(dep.id) || dep.id;
+                                        const questTitle = getCachedQuest(dep.id)?.text || dep.id;
                                         return (
                                           <span key={`dep-${depIdx}`}>
                                             [ REQ: QUEST {dep.status.toUpperCase()}: {questTitle}{' '}

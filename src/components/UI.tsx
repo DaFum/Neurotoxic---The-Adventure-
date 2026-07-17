@@ -187,14 +187,6 @@ export function UI() {
     return counts;
   }, [selectedItems]);
 
-  const questDictionary = useMemo(() => {
-    const dict = new Map<string, string>();
-    for (const q of quests) {
-      if (q.id !== undefined) dict.set(q.id, q.text);
-    }
-    return dict;
-  }, [quests]);
-
   const discoveredLoreCount = useMemo(() => {
     let count = 0;
     for (let i = 0; i < loreEntries.length; i++) {
@@ -930,7 +922,6 @@ export function UI() {
       <DialogueBox
         dialogue={dialogue}
         setDialogue={setDialogue}
-        questDictionary={questDictionary}
       />
     </div>
   );
